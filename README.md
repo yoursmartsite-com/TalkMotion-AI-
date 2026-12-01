@@ -1,16 +1,21 @@
 # TalkMotion AI
 
-Arabic-first web interface for creating talking-photo videos.
+واجهة React/Vite منشورة على GitHub Pages، وخادم API منفصل داخل هذا المستودع ويُنشر إلى Cloudflare Workers.
 
-## Run locally
+## تفعيل إنشاء فيديوهات الصور الناطقة
 
-```bash
-npm install
-npm run dev
-```
+1. في إعدادات مستودع GitHub افتح Settings → Secrets and variables → Actions، وأضف:
+   - `CLOUDFLARE_API_TOKEN`: Cloudflare API Token بصلاحية Workers Scripts: Edit.
+   - `CLOUDFLARE_ACCOUNT_ID`: Cloudflare Account ID.
+2. بعد حفظ السرّين، شغّل workflow باسم **Deploy TalkMotion API to Cloudflare** من تبويب Actions. أو ادفع تعديلًا جديدًا داخل `worker/`.
+3. بعد أول نشر، افتح Cloudflare → Workers & Pages → `talkmotion-ai-api` → Settings → Variables and Secrets، وأضف `HEYGEN_API_KEY` كـ **Secret**.
+4. افتح الموقع، ثم «إعدادات ربط محرك الفيديو» والصق عنوان Worker الذي يظهر في Cloudflare بصيغة `https://talkmotion-ai-api.<your-subdomain>.workers.dev`.
+5. حدّث الصفحة. ستُحمّل الأصوات من حساب HeyGen؛ بعدها ارفع صورة واكتب النص وابدأ الإنشاء.
 
-## Current status
+## API
+- `GET /health`
+- `GET /api/voices`
+- `POST /api/videos` — صورة base64 + نص + voiceId
+- `GET /api/videos/:videoId`
 
-This commit contains the responsive creator interface, local image preview, text editor, Arabic/English voice preview using browser speech synthesis, and character-style selection.
-
-**Real video generation is not enabled yet.** Talking-head animation and lip-sync require a server-side integration with a dedicated video-generation provider and a securely stored API key. Do not put provider secrets in frontend code.
+مفتاح HeyGen لا يُرسل للمتصفح ولا يُحفظ في GitHub. يستخدم الخادم واجهة HeyGen API v3. تكلفة الفيديو وتوفر الميزات يعتمدان على رصيد وخطة حساب HeyGen.
