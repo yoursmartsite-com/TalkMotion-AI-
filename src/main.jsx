@@ -10,7 +10,7 @@ function App() {
   const [voice, setVoice] = useState('ar');
   const [style, setStyle] = useState('real');
   const [notice, setNotice] = useState('');
-  const [apiBase, setApiBase] = useState(() => localStorage.getItem('talkmotion_api') || '');
+  const [apiBase, setApiBase] = useState(() => localStorage.getItem('talkmotion_api') || import.meta.env.VITE_TALKMOTION_API_URL || '');
   const [voices, setVoices] = useState([]);
   const [voiceId, setVoiceId] = useState('');
   const [busy, setBusy] = useState(false);
