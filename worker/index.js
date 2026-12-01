@@ -2,12 +2,15 @@ const DEFAULT_ORIGIN = "https://yoursmartsite-com.github.io";
 
 function corsHeaders(origin, env) {
   const allowed = env.ALLOWED_ORIGIN || DEFAULT_ORIGIN;
-  return {
-    "Access-Control-Allow-Origin": origin === allowed ? origin : allowed,
+  const headers = {
     "Access-Control-Allow-Methods": "GET,POST,OPTIONS",
     "Access-Control-Allow-Headers": "Content-Type",
+    "Access-Control-Max-Age": "86400",
+    "Cache-Control": "no-store",
     "Vary": "Origin"
   };
+  if (!origin || origin === allowed) headers["Access-Control-Allow-Origin"] = allowed;
+  return headers;
 }
 function json(data, status, origin, env) {
   return new Response(JSON.stringify(data), { status, headers: { "Content-Type": "application/json; charset=utf-8", ...corsHeaders(origin, env) } });
@@ -29,7 +32,8 @@ async function heygen(path, init, env) {
 export default {
   async fetch(request, env) {
     const origin = request.headers.get("Origin") || "";
-    if (request.method === "OPTIONS") return new Response(null, { headers: corsHeaders(origin, env) });
+    if (origin && origin !== (env.ALLOWED_ORIGIN || DEFAULT_ORIGIN)) return new Response("Origin not allowed", { status: 403 });
+    if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: corsHeaders(origin, env) });
     const url = new URL(request.url);
     try {
       if (url.pathname === "/health" && request.method === "GET") return json({ ok: true, service: "TalkMotion AI API" }, 200, origin, env);
@@ -52,7 +56,11 @@ export default {
           voice_id: body.voiceId,
           aspect_ratio: body.aspectRatio === "16:9" ? "16:9" : "9:16",
           resolution: "720p",
-          expressiveness: body.style === "cartoon" ? "high" : "medium"
+          expressiveness: body.style === "expressive" ? "high" : "medium",
+          motion_prompt: body.style === "expressive"
+            ? "Natural speaking motion with expressive facial expressions and subtle head movement."
+            : "Natural, calm speaking motion with subtle facial expressions and minimal head movement.",
+          voice_settings: { locale: body.locale === "en" ? "en-US" : "ar-EG" }
         };
         const result = await heygen("/v3/videos", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) }, env);
         const videoId = result?.data?.video_id || result?.video_id || result?.data?.id || result?.id;
