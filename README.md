@@ -1,21 +1,27 @@
 # TalkMotion AI
 
-واجهة React/Vite منشورة على GitHub Pages، وخادم API منفصل داخل هذا المستودع ويُنشر إلى Cloudflare Workers.
+موقع React/Vite منشور على GitHub Pages، وخادم إنشاء الفيديو موجود داخل نفس المستودع ويُنشر على Cloudflare Workers. لا يوجد أي مفتاح API داخل كود المتصفح أو ملفات Git.
 
-## تفعيل إنشاء فيديوهات الصور الناطقة
+## المطلوب لتشغيل التوليد الفعلي (إعداد مرة واحدة)
 
-1. في إعدادات مستودع GitHub افتح Settings → Secrets and variables → Actions، وأضف:
-   - `CLOUDFLARE_API_TOKEN`: Cloudflare API Token بصلاحية Workers Scripts: Edit.
-   - `CLOUDFLARE_ACCOUNT_ID`: Cloudflare Account ID.
-2. بعد حفظ السرّين، شغّل workflow باسم **Deploy TalkMotion API to Cloudflare** من تبويب Actions. أو ادفع تعديلًا جديدًا داخل `worker/`.
-3. بعد أول نشر، افتح Cloudflare → Workers & Pages → `talkmotion-ai-api` → Settings → Variables and Secrets، وأضف `HEYGEN_API_KEY` كـ **Secret**.
-4. افتح الموقع، ثم «إعدادات ربط محرك الفيديو» والصق عنوان Worker الذي يظهر في Cloudflare بصيغة `https://talkmotion-ai-api.<your-subdomain>.workers.dev`.
-5. حدّث الصفحة. ستُحمّل الأصوات من حساب HeyGen؛ بعدها ارفع صورة واكتب النص وابدأ الإنشاء.
+1. من [Cloudflare API Tokens](https://dash.cloudflare.com/profile/api-tokens) أنشئ Token بصلاحية **Workers Scripts: Edit** للحساب المطلوب.
+2. انسخ **Account ID** من صفحة Overview في لوحة Cloudflare.
+3. في [إعدادات Secrets للمستودع](https://github.com/yoursmartsite-com/TalkMotion-AI-/settings/secrets/actions) أضف Secret باسم `CLOUDFLARE_API_TOKEN`.
+4. في [إعدادات Variables للمستودع](https://github.com/yoursmartsite-com/TalkMotion-AI-/settings/variables/actions) أضف Variable باسم `CLOUDFLARE_ACCOUNT_ID` وقيمته Account ID.
+5. شغّل [Deploy TalkMotion API to Cloudflare](https://github.com/yoursmartsite-com/TalkMotion-AI-/actions/workflows/deploy-worker.yml) ثم Run workflow.
+6. بعد ظهور Worker باسم `talkmotion-ai-api` في Cloudflare، افتح Settings → Variables and Secrets وأضف `HEYGEN_API_KEY` كـ **Secret**. أنشئ المفتاح من [HeyGen API](https://app.heygen.com/settings/api).
+7. انسخ عنوان Worker الذي يظهر في Cloudflare (ينتهي بـ `.workers.dev`) والصقه مرة واحدة في الموقع داخل «إعدادات ربط محرك الفيديو».
+
+## بعد الإعداد
+- اختيار صورة شخصية (JPG / PNG / WEBP).
+- كتابة النص واختيار اللغة والصوت من أصوات حساب HeyGen.
+- تحديد حركة طبيعية هادئة أو تعبيرية.
+- إنشاء فيديو مع مزامنة الكلام وحركة الوجه، متابعة المعالجة، معاينة الفيديو وتحميله.
 
 ## API
 - `GET /health`
 - `GET /api/voices`
-- `POST /api/videos` — صورة base64 + نص + voiceId
+- `POST /api/videos`
 - `GET /api/videos/:videoId`
 
-مفتاح HeyGen لا يُرسل للمتصفح ولا يُحفظ في GitHub. يستخدم الخادم واجهة HeyGen API v3 لإنشاء فيديو من صورة مع مزامنة الكلام وحركة الوجه. تكلفة الفيديو وتوفر الميزات يعتمدان على رصيد وخطة حساب HeyGen.
+التوليد يتطلب حساب HeyGen فعالاً ورصيداً/خطة تسمح باستخدام API. مفاتيح Cloudflare وHeyGen خاصة بصاحب الحساب ولا يمكن إنشاؤها نيابة عنه أو تخمينها.
