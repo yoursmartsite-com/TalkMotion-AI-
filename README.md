@@ -10,7 +10,7 @@
 4. في [إعدادات Variables للمستودع](https://github.com/yoursmartsite-com/TalkMotion-AI-/settings/variables/actions) أضف Variable باسم `CLOUDFLARE_ACCOUNT_ID` وقيمته Account ID.
 5. شغّل [Deploy TalkMotion API to Cloudflare](https://github.com/yoursmartsite-com/TalkMotion-AI-/actions/workflows/deploy-worker.yml) ثم Run workflow.
 6. بعد ظهور Worker باسم `talkmotion-ai-api` في Cloudflare، افتح Settings → Variables and Secrets وأضف `HEYGEN_API_KEY` كـ **Secret**. أنشئ المفتاح من [HeyGen API](https://app.heygen.com/settings/api).
-7. انسخ عنوان Worker الذي يظهر في Cloudflare (ينتهي بـ `.workers.dev`) والصقه مرة واحدة في الموقع داخل «إعدادات ربط محرك الفيديو».
+7. انسخ عنوان Worker الذي يظهر في Cloudflare (ينتهي بـ `.workers.dev`) وأضفه كـ GitHub Actions Variable باسم `VITE_TALKMOTION_API_URL` من [إعدادات Variables](https://github.com/yoursmartsite-com/TalkMotion-AI-/settings/variables/actions). سيُضمّن الرابط تلقائياً في نسخة الموقع التالية، ولن يحتاج الزوار إلى إدخاله يدوياً.
 
 ## بعد الإعداد
 - اختيار صورة شخصية (JPG / PNG / WEBP).
