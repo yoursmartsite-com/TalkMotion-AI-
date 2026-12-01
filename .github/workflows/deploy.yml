@@ -24,6 +24,8 @@ jobs:
         run: npm install
       - name: Build
         run: npm run build
+        env:
+          VITE_TALKMOTION_API_URL: ${{ vars.VITE_TALKMOTION_API_URL }}
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
