@@ -22,7 +22,7 @@ function App() {
   useEffect(() => {
     if (!apiBase.trim()) return;
     let active = true;
-    fetch(apiBase.replace(/\\/$/, '') + '/api/voices')
+    fetch(apiBase.replace(/\/$/, '') + '/api/voices')
       .then(r => r.json()).then(data => {
         if (!active) return;
         const list = data.voices || [];
@@ -59,7 +59,7 @@ function App() {
         reader.onerror = () => reject(new Error('تعذر قراءة الصورة.'));
         reader.readAsDataURL(file);
       });
-      const base = apiBase.trim().replace(/\\/$/, '');
+      const base = apiBase.trim().replace(/\/$/, '');
       const response = await fetch(base + '/api/videos', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ image: base64, mediaType: file.type, script, voiceId, aspectRatio: '9:16', style })
