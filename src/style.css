@@ -11,3 +11,5 @@
 .video-result{display:grid;gap:12px;margin:18px auto;max-width:560px}
 .video-result video{width:100%;max-height:620px;border-radius:16px;background:#000}
 .video-result a{display:flex;align-items:center;justify-content:center;gap:8px;padding:12px;border-radius:10px;background:#b69aff;color:#17130b;text-decoration:none;font-weight:700}
+
+.voice-hint{display:block;flex-basis:100%;width:100%;margin-top:7px;color:#d8a36d;font-size:10px;text-align:right}
