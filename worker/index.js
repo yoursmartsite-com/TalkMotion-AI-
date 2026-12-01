@@ -44,6 +44,9 @@ export default {
         return json({ voices: Array.isArray(voices) ? voices : [] }, 200, origin, env);
       }
       if (url.pathname === "/api/videos" && request.method === "POST") {
+        const ip = request.headers.get("CF-Connecting-IP") || "unknown";
+        const rate = await env.API_RATE_LIMITER.limit({ key: ip });
+        if (!rate.success) return json({ error: "طلبات إنشاء كثيرة خلال وقت قصير. جرّب بعد دقيقة." }, 429, origin, env);
         const body = await request.json();
         if (!body.image || !body.mediaType || !body.script?.trim() || !body.voiceId) return json({ error: "الصورة والنص والصوت مطلوبون." }, 400, origin, env);
         if (!["image/jpeg", "image/png", "image/webp"].includes(body.mediaType)) return json({ error: "صيغة الصورة غير مدعومة." }, 400, origin, env);
