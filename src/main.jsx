@@ -62,7 +62,7 @@ function App() {
       const base = apiBase.trim().replace(/\/$/, '');
       const response = await fetch(base + '/api/videos', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ image: base64, mediaType: file.type, script, voiceId, aspectRatio: '9:16', style })
+        body: JSON.stringify({ image: base64, mediaType: file.type, script, voiceId, aspectRatio: '9:16', style, locale: voice })
       });
       const payload = await response.json();
       if (!response.ok) throw new Error(payload.error || 'فشل إرسال طلب الفيديو.');
@@ -125,10 +125,11 @@ function App() {
             <div className="options-row">
               <label><Mic2 size={16}/> الصوت المتاح</label>
               <select value={voiceId} onChange={e=>setVoiceId(e.target.value)}><option value="">اختار صوتاً من حساب HeyGen</option>{voices.map(v=><option key={v.voice_id || v.id} value={v.voice_id || v.id}>{v.name || v.display_name || v.voice_id}</option>)}</select>
+              {apiBase && voices.length === 0 && <small className="voice-hint">تعذر تحميل الأصوات؛ تأكد من تفعيل خادم الفيديو ومفتاح HeyGen.</small>}
             </div>
             <div className="options-row">
-              <label><ImageIcon size={16}/> شكل الشخصية</label>
-              <div className="style-switch"><button className={style==='real'?'selected':''} onClick={()=>setStyle('real')}>واقعي</button><button className={style==='cartoon'?'selected':''} onClick={()=>setStyle('cartoon')}>كرتوني</button></div>
+              <label><ImageIcon size={16}/> حركة الشخصية</label>
+              <div className="style-switch"><button className={style==='real'?'selected':''} onClick={()=>setStyle('real')}>هادئ طبيعي</button><button className={style==='expressive'?'selected':''} onClick={()=>setStyle('expressive')}>تعبيري وحيوي</button></div>
             </div>
           </div>
         </div>
