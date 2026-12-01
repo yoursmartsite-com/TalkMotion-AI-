@@ -1,0 +1,7 @@
+name = "talkmotion-ai-api"
+main = "worker/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[vars]
+ALLOWED_ORIGIN = "https://yoursmartsite-com.github.io"
